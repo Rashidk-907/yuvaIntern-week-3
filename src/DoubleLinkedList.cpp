@@ -6,14 +6,17 @@ using std::cout;
 
 template <typename T>
 DoubleLinkedList<T>::DoubleLinkedList(DoubleLinkedList &&obj) noexcept
-    : head(obj.head), tail(obj.tail), size(obj.size) {
+    : head(obj.head), tail(obj.tail), size(obj.size)
+{
   obj.head = obj.tail = nullptr;
   obj.size = 0;
 }
 
 template <typename T>
-DoubleLinkedList<T> &DoubleLinkedList<T>::operator=(DoubleLinkedList &&other) {
-  if (this != &other) {
+DoubleLinkedList<T> &DoubleLinkedList<T>::operator=(DoubleLinkedList &&other)
+{
+  if (this != &other)
+  {
     clear();
     head = other.head;
     tail = other.tail;
@@ -24,34 +27,48 @@ DoubleLinkedList<T> &DoubleLinkedList<T>::operator=(DoubleLinkedList &&other) {
   return *this;
 }
 
-template <typename T> void DoubleLinkedList<T>::print() {
+template <typename T>
+void DoubleLinkedList<T>::print()
+{
   if (!head)
     return;
   auto temp = head;
-  while (temp) {
+  while (temp)
+  {
     cout << temp->data << "->";
     temp = temp->next;
   }
   cout << "\n";
 }
 
-template <typename T> void DoubleLinkedList<T>::print_reverse() {
+template <typename T>
+void DoubleLinkedList<T>::print_reverse()
+{
   if (!head)
     return;
 
   auto temp = tail;
-  while (temp) {
+  while (temp)
+  {
     cout << "<-" << temp->data;
     temp = temp->prev;
   }
   cout << "\n";
 }
 
-template <typename T> void DoubleLinkedList<T>::push_front(const T &val) {
-  if (!head) {
+template <typename T>
+void DoubleLinkedList<T>::sort() {};
+
+template <typename T>
+void DoubleLinkedList<T>::push_front(const T &val)
+{
+  if (!head)
+  {
     head = new Node(val);
     tail = head;
-  } else {
+  }
+  else
+  {
     auto temp = new Node(val);
     temp->next = head;
     head->prev = temp;
@@ -60,9 +77,12 @@ template <typename T> void DoubleLinkedList<T>::push_front(const T &val) {
   size++;
 }
 
-template <typename T> bool DoubleLinkedList<T>::contains(const T &val) {
+template <typename T>
+bool DoubleLinkedList<T>::contains(const T &val)
+{
   auto temp = head;
-  while (temp) {
+  while (temp)
+  {
     if (temp->data == val)
       return true;
     temp = temp->next;
@@ -70,11 +90,16 @@ template <typename T> bool DoubleLinkedList<T>::contains(const T &val) {
   return false;
 }
 
-template <typename T> void DoubleLinkedList<T>::push_back(const T &val) {
-  if (!head) {
+template <typename T>
+void DoubleLinkedList<T>::push_back(const T &val)
+{
+  if (!head)
+  {
     head = new Node{val};
     tail = head;
-  } else {
+  }
+  else
+  {
     auto temp = new Node{val};
     tail->next = temp;
     temp->prev = tail;
@@ -83,12 +108,15 @@ template <typename T> void DoubleLinkedList<T>::push_back(const T &val) {
   size++;
 }
 
-template <typename T> bool DoubleLinkedList<T>::remove(const T &val) {
+template <typename T>
+bool DoubleLinkedList<T>::remove(const T &val)
+{
   if (!head)
     return false;
 
   bool removed{false};
-  if (head->data == val) {
+  if (head->data == val)
+  {
     auto t = head;
     head = head->next;
     if (head)
@@ -98,16 +126,22 @@ template <typename T> bool DoubleLinkedList<T>::remove(const T &val) {
 
     delete t;
     removed = true;
-  } else if (tail->data == val) {
+  }
+  else if (tail->data == val)
+  {
     auto t = tail;
     tail = tail->prev;
     tail->next = nullptr;
     delete t;
     removed = true;
-  } else {
+  }
+  else
+  {
     Node *temp{head}, *prev{nullptr};
-    for (int i{}; i < size && temp; i++) {
-      if (temp->data == val) {
+    for (int i{}; i < size && temp; i++)
+    {
+      if (temp->data == val)
+      {
         prev->next = temp->next;
         temp->next->prev = temp->prev;
         delete temp;
@@ -123,10 +157,14 @@ template <typename T> bool DoubleLinkedList<T>::remove(const T &val) {
   return removed;
 }
 
-template <typename T> DoubleLinkedList<T>::~DoubleLinkedList() { clear(); }
+template <typename T>
+DoubleLinkedList<T>::~DoubleLinkedList() { clear(); }
 
-template <typename T> void DoubleLinkedList<T>::clear() {
-  while (head) {
+template <typename T>
+void DoubleLinkedList<T>::clear()
+{
+  while (head)
+  {
     auto next = head->next;
     delete head;
     head = next;
@@ -134,5 +172,3 @@ template <typename T> void DoubleLinkedList<T>::clear() {
   tail = nullptr;
   size = 0;
 }
-
-template class DoubleLinkedList<int>;

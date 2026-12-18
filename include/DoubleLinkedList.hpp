@@ -16,6 +16,7 @@ public:
   bool contains(const T &val);
   void push_back(const T &val);
   bool remove(const T &val);
+  void sort();
   ~DoubleLinkedList();
 
 private:
